@@ -1,4 +1,4 @@
-# pi-magpie-current-model
+# pi-magpie-route
 
 pi 扩展：显示 magpie **实际跑的模型**，而不是你选的那个组名。
 
@@ -8,13 +8,13 @@ pi 走 magpie 的 *group* 模型（比如「先用免费再付费」）时，pi 
 
 ## 效果
 
-footer 下多一行状态（`setStatus`），只显示 magpie 实际跑的模型：
+footer 下多一行状态（`setStatus`），用 `real:` 打头，明确表示「实际跑的是这个」：
 
 ```
-workbuddy-ai/step-5-preview
+real: workbuddy-ai/step-5-preview
 ```
 
-选中的模型 pi 的 footer 本来就在显示，这一行只补「实际谁答的」，不再重复「你选了什么」：没有 `magpie:` 前缀，也没有 `(group: …)` 后缀。还没请求过就没有东西可补，这行直接不显示，而不是把选中项再抄一遍。
+选中的模型 pi 的 footer 本来就在显示，这一行只补「实际谁答的」，不再重复「你选了什么」：没有 `(group: …)` 后缀；还没请求过就整行不显示。
 
 `/magpie-model` 命令按需打印完整信息（通知形式）：
 
@@ -24,10 +24,16 @@ magpie ran: workbuddy-ai/step-5-preview (selected group: Free first)
 
 ## 安装
 
-作为一个 pi 包安装（git source）：
+从 npm 安装：
 
 ```bash
-pi install git:github.com/zhaochunqi/pi-magpie-current-model
+pi install npm:pi-magpie-route
+```
+
+或者从 git 安装：
+
+```bash
+pi install git:github.com/zhaochunqi/pi-magpie-route
 ```
 
 写入 `~/.pi/agent/settings.json` 的 `packages`；重开 pi 或 `/reload` 生效。升级：`pi update`。
@@ -35,7 +41,7 @@ pi install git:github.com/zhaochunqi/pi-magpie-current-model
 临时试用（不写 settings）：
 
 ```bash
-pi -e git:github.com/zhaochunqi/pi-magpie-current-model
+pi -e npm:pi-magpie-route
 ```
 
 ## 实现

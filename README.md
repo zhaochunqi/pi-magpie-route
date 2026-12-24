@@ -1,4 +1,4 @@
-# pi-magpie-current-model
+# pi-magpie-route
 
 A [pi](https://pi.dev) extension that shows the model magpie **actually ran**, instead of the group name you picked.
 
@@ -8,13 +8,13 @@ When pi talks to magpie through a *group* model (e.g. "先用免费再付费"), 
 
 ## What it looks like
 
-A status line appears below the footer (`setStatus`) with only the model magpie actually ran:
+A status line appears below the footer (`setStatus`), marked with `real:` so it reads as the model that actually ran:
 
 ```
-workbuddy-ai/step-5-preview
+real: workbuddy-ai/step-5-preview
 ```
 
-The selected model is already in pi's footer, so this line adds the answer without repeating the question: no `magpie:` prefix, no `(group: …)` suffix. Before the first response there is nothing to add, so the line is absent instead of echoing the selection.
+The selected model is already in pi's footer, so this line adds the answer without repeating the question: no `(group: …)` suffix, and the line is absent until a response has been seen.
 
 `/magpie-model` prints the full picture on demand as a notification:
 
@@ -24,10 +24,16 @@ magpie ran: workbuddy-ai/step-5-preview (selected group: Free first)
 
 ## Install
 
-Install as a pi package (git source):
+Install from npm:
 
 ```bash
-pi install git:github.com/zhaochunqi/pi-magpie-current-model
+pi install npm:pi-magpie-route
+```
+
+Or from git:
+
+```bash
+pi install git:github.com/zhaochunqi/pi-magpie-route
 ```
 
 This writes a `packages` entry to `~/.pi/agent/settings.json`. Restart pi or run `/reload` to pick it up. Update later with `pi update`.
@@ -35,7 +41,7 @@ This writes a `packages` entry to `~/.pi/agent/settings.json`. Restart pi or run
 Try it for a single session without touching settings:
 
 ```bash
-pi -e git:github.com/zhaochunqi/pi-magpie-current-model
+pi -e npm:pi-magpie-route
 ```
 
 ## How it works

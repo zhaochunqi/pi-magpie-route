@@ -1,16 +1,17 @@
 {
-  "name": "pi-magpie-current-model",
+  "name": "pi-magpie-route",
   "version": "0.1.0",
-  "description": "pi extension: show the model magpie actually ran (X-Magpie-Model) instead of the group name",
-  "keywords": ["pi-package", "pi", "extension", "magpie"],
+  "description": "pi extension: show the real upstream model behind a magpie routing group in the footer",
+  "keywords": ["pi-package", "pi", "pi-extension", "extension", "magpie", "llm", "llm-routing", "model-router"],
   "license": "MIT",
+  "author": "zhaochunqi <git@zhaochunqi.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhaochunqi/pi-magpie-current-model.git"
+    "url": "git+https://github.com/zhaochunqi/pi-magpie-route.git"
   },
-  "homepage": "https://github.com/zhaochunqi/pi-magpie-current-model#readme",
+  "homepage": "https://github.com/zhaochunqi/pi-magpie-route#readme",
   "bugs": {
-    "url": "https://github.com/zhaochunqi/pi-magpie-current-model/issues"
+    "url": "https://github.com/zhaochunqi/pi-magpie-route/issues"
   },
   "type": "module",
   "pi": {
@@ -19,6 +20,20 @@
   "scripts": {
     "test": "node --test magpie-model.test.ts"
   },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.ts",
+    "magpie-model.ts",
+    "magpie-model.test.ts",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"
   }

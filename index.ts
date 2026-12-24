@@ -1,5 +1,5 @@
 /**
- * pi-magpie-current-model
+ * pi-magpie-route
  *
  * When pi talks to magpie through a *group* model (e.g. "先用免费再付费"),
  * pi only knows the group name, not which member actually served the request.
@@ -24,7 +24,7 @@ import {
 	type CurrentModel,
 } from "./magpie-model.ts";
 
-const STATUS_KEY = "magpie-current-model";
+const STATUS_KEY = "magpie-route";
 
 export default function magpieCurrentModel(pi: ExtensionAPI): void {
 	let liveCtx: ExtensionContext | undefined;

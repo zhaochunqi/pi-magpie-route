@@ -1,5 +1,5 @@
 /**
- * Pure "which model actually ran" logic for pi-magpie-current-model.
+ * Pure "which model actually ran" logic for pi-magpie-route.
  *
  * No pi APIs, no I/O, no network: everything here is a deterministic function
  * of (selected model, response headers) so it can be unit-tested with
@@ -50,15 +50,17 @@ export function groupLabel(model?: SelectedModel): string {
 }
 
 /**
- * The footer status under the footer: just the member magpie reported. The
- * selected model is already in pi's footer, so echoing it or adding a
- * `(group: …)` suffix only repeats what is on screen. Before any response
- * there is nothing to add, so no status line is shown at all.
+ * The footer status under the footer: the member magpie reported, marked with
+ * a short `real:` label so it reads as "this is what actually ran" next to the
+ * model name pi already shows. The selected model stays out of this line: pi's
+ * footer already displays it, and a `(group: …)` suffix would only repeat it.
+ * Before any response there is nothing to add, so no status line is shown.
  *
  * `undefined` clears the status line (`ctx.ui.setStatus(key, undefined)`).
  */
 export function statusLine({ served }: CurrentModel): string | undefined {
-	return served?.trim() || undefined;
+	const model = served?.trim();
+	return model ? `real: ${model}` : undefined;
 }
 
 /** The `/magpie-model` output. */

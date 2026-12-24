@@ -46,18 +46,18 @@ test("before any request there is no status line", () => {
 test("a group model shows only the member that actually ran", () => {
 	assert.equal(
 		statusLine({ group: "Free first", served: "workbuddy-ai/step-5-preview" }),
-		"workbuddy-ai/step-5-preview",
+		"real: workbuddy-ai/step-5-preview",
 	);
 });
 
 test("the served model equals the selection: still just the served model", () => {
-	assert.equal(statusLine({ group: "Kimi K3", served: "Kimi K3" }), "Kimi K3");
+	assert.equal(statusLine({ group: "Kimi K3", served: "Kimi K3" }), "real: Kimi K3");
 });
 
 test("a plain model is reported without a group suffix", () => {
 	assert.equal(
 		statusLine({ group: "Kimi K3", served: "opencode-go/kimi-k3" }),
-		"opencode-go/kimi-k3",
+		"real: opencode-go/kimi-k3",
 	);
 });
 
