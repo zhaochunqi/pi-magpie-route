@@ -1,6 +1,6 @@
 {
   "name": "pi-magpie-route",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "pi extension: show the real upstream model behind a magpie routing group in the footer",
   "keywords": ["pi-package", "pi", "pi-extension", "extension", "magpie", "llm", "llm-routing", "model-router"],
   "license": "MIT",
