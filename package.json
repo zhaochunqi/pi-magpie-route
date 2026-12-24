@@ -15,7 +15,8 @@
   },
   "type": "module",
   "pi": {
-    "extensions": ["./index.ts"]
+    "extensions": ["./index.ts"],
+    "image": "./docs/status-line.png"
   },
   "scripts": {
     "test": "node --test magpie-model.test.ts"
@@ -32,7 +33,8 @@
     "magpie-model.test.ts",
     "README.md",
     "README.zh-CN.md",
-    "LICENSE"
+    "LICENSE",
+    "docs/status-line.png"
   ],
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*"

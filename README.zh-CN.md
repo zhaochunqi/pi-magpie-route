@@ -10,6 +10,8 @@ pi 走 magpie 的 *group* 模型（比如「先用免费再付费」）时，pi 
 
 ## 效果
 
+![pi 在 footer 下方显示真实上游模型](docs/status-line.png)
+
 footer 下多一行状态（`setStatus`），用 `real:` 打头，明确表示「实际跑的是这个」：
 
 ```

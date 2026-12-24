@@ -10,6 +10,8 @@ When pi talks to magpie through a *group* model (e.g. "先用免费再付费"), 
 
 ## What it looks like
 
+![pi showing the real upstream model under its footer](docs/status-line.png)
+
 A status line appears below the footer (`setStatus`), marked with `real:` so it reads as the model that actually ran:
 
 ```
