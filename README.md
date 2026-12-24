@@ -59,6 +59,10 @@ pi -e npm:pi-magpie-route
 node --test magpie-model.test.ts
 ```
 
+## Related
+
+- [dsh-magpie-route](https://github.com/zhaochunqi/dsh-magpie-route) — the same idea for DeepSeek Harness (`dsh`): shows the real upstream route behind a magpie routing group in the composer dock.
+
 ## License
 
 [MIT](LICENSE)

@@ -59,6 +59,10 @@ pi -e npm:pi-magpie-route
 node --test magpie-model.test.ts
 ```
 
+## 相关
+
+- [dsh-magpie-route](https://github.com/zhaochunqi/dsh-magpie-route) —— 同样的东西给 DeepSeek Harness（`dsh`）用：把 magpie 路由组背后的真实上游路由显示在输入框下方。
+
 ## 许可
 
 [MIT](LICENSE)
