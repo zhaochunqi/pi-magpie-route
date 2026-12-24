@@ -8,17 +8,15 @@ pi 走 magpie 的 *group* 模型（比如「先用免费再付费」）时，pi 
 
 ## 效果
 
-footer 下多一行状态（`setStatus`）：
+footer 下多一行状态（`setStatus`），只显示 magpie 实际跑的模型：
 
 ```
-magpie: workbuddy-ai/step-5-preview  (group: Free first)   ← 组模型，成员揭晓
-magpie: Kimi K3                                              ← 普通模型，不带组后缀
-magpie: Free first                                           ← 还没请求过：只显示选中的
+workbuddy-ai/step-5-preview
 ```
 
-组名留在括号里，「你想怎么路由」和「实际谁答的」同时可见。若跑出来的模型就是选中的那个，就不重复加后缀。
+选中的模型 pi 的 footer 本来就在显示，这一行只补「实际谁答的」，不再重复「你选了什么」：没有 `magpie:` 前缀，也没有 `(group: …)` 后缀。还没请求过就没有东西可补，这行直接不显示，而不是把选中项再抄一遍。
 
-`/magpie-model` 命令按需打印当前值（通知形式）：
+`/magpie-model` 命令按需打印完整信息（通知形式）：
 
 ```
 magpie ran: workbuddy-ai/step-5-preview (selected group: Free first)

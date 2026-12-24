@@ -38,25 +38,26 @@ test("group label prefers the display name, then the id, then a placeholder", ()
 	assert.equal(groupLabel(undefined), "model");
 });
 
-test("before any request the status line echoes the selection", () => {
-	assert.equal(statusLine({ group: "Free first" }), "magpie: Free first");
+test("before any request there is no status line", () => {
+	assert.equal(statusLine({ group: "Free first" }), undefined);
+	assert.equal(statusLine({ group: "Free first", served: "   " }), undefined);
 });
 
-test("a group model shows the member and keeps the group readable", () => {
+test("a group model shows only the member that actually ran", () => {
 	assert.equal(
 		statusLine({ group: "Free first", served: "workbuddy-ai/step-5-preview" }),
-		"magpie: workbuddy-ai/step-5-preview  (group: Free first)",
+		"workbuddy-ai/step-5-preview",
 	);
 });
 
-test("the served model equals the selection: no redundant group suffix", () => {
-	assert.equal(statusLine({ group: "Kimi K3", served: "Kimi K3" }), "magpie: Kimi K3");
+test("the served model equals the selection: still just the served model", () => {
+	assert.equal(statusLine({ group: "Kimi K3", served: "Kimi K3" }), "Kimi K3");
 });
 
 test("a plain model is reported without a group suffix", () => {
 	assert.equal(
 		statusLine({ group: "Kimi K3", served: "opencode-go/kimi-k3" }),
-		"magpie: opencode-go/kimi-k3  (group: Kimi K3)",
+		"opencode-go/kimi-k3",
 	);
 });
 

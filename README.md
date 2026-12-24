@@ -8,17 +8,15 @@ When pi talks to magpie through a *group* model (e.g. "先用免费再付费"), 
 
 ## What it looks like
 
-A status line appears below the footer (`setStatus`):
+A status line appears below the footer (`setStatus`) with only the model magpie actually ran:
 
 ```
-magpie: workbuddy-ai/step-5-preview  (group: Free first)   ← group model, member revealed
-magpie: Kimi K3                                              ← plain model, no group suffix
-magpie: Free first                                           ← before any request: just the selection
+workbuddy-ai/step-5-preview
 ```
 
-The group stays readable in brackets, so both the routing you asked for and the model that answered are visible at once. When the served model turns out to be the selected one, the suffix is dropped instead of repeating itself.
+The selected model is already in pi's footer, so this line adds the answer without repeating the question: no `magpie:` prefix, no `(group: …)` suffix. Before the first response there is nothing to add, so the line is absent instead of echoing the selection.
 
-`/magpie-model` prints the current value on demand as a notification:
+`/magpie-model` prints the full picture on demand as a notification:
 
 ```
 magpie ran: workbuddy-ai/step-5-preview (selected group: Free first)

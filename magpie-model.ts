@@ -50,15 +50,15 @@ export function groupLabel(model?: SelectedModel): string {
 }
 
 /**
- * The status line under the footer. Without a served model it echoes the
- * selection, because nothing has run yet; once magpie reports a member that is
- * different from the selection, the group stays visible in brackets so the
- * routing that was asked for is still readable.
+ * The footer status under the footer: just the member magpie reported. The
+ * selected model is already in pi's footer, so echoing it or adding a
+ * `(group: …)` suffix only repeats what is on screen. Before any response
+ * there is nothing to add, so no status line is shown at all.
+ *
+ * `undefined` clears the status line (`ctx.ui.setStatus(key, undefined)`).
  */
-export function statusLine({ group, served }: CurrentModel): string {
-	if (!served) return `magpie: ${group}`;
-	if (served === group) return `magpie: ${served}`;
-	return `magpie: ${served}  (group: ${group})`;
+export function statusLine({ served }: CurrentModel): string | undefined {
+	return served?.trim() || undefined;
 }
 
 /** The `/magpie-model` output. */
