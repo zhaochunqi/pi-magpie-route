@@ -1,8 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-	commandLine,
-	groupLabel,
 	headerValue,
 	statusLine,
 	statusParts,
@@ -32,48 +30,20 @@ test("header values are trimmed", () => {
 	);
 });
 
-test("group label prefers the display name, then the id, then a placeholder", () => {
-	assert.equal(groupLabel({ name: "Free first", id: "group/free-first" }), "Free first");
-	assert.equal(groupLabel({ id: "group/free-first" }), "group/free-first");
-	assert.equal(groupLabel({ name: "   " }), "model");
-	assert.equal(groupLabel(undefined), "model");
-});
-
-test("before any request there is no status line", () => {
-	assert.equal(statusLine({ group: "Free first" }), undefined);
-	assert.equal(statusLine({ group: "Free first", served: "   " }), undefined);
-});
-
-test("a group model shows only the member that actually ran", () => {
-	assert.equal(
-		statusLine({ group: "Free first", served: "workbuddy-ai/step-5-preview" }),
-		"real: workbuddy-ai/step-5-preview",
-	);
-});
-
-test("the served model equals the selection: still just the served model", () => {
-	assert.equal(statusLine({ group: "Kimi K3", served: "Kimi K3" }), "real: Kimi K3");
-});
-
-test("a plain model is reported without a group suffix", () => {
-	assert.equal(
-		statusLine({ group: "Kimi K3", served: "opencode-go/kimi-k3" }),
-		"real: opencode-go/kimi-k3",
-	);
-});
-
 test("status parts split the label from the served model for colouring", () => {
-	assert.deepEqual(statusParts({ group: "Free first", served: " workbuddy-ai/step-5-preview " }), {
+	assert.deepEqual(statusParts({ served: " workbuddy-ai/step-5-preview " }), {
 		label: "real:",
 		model: "workbuddy-ai/step-5-preview",
 	});
-	assert.equal(statusParts({ group: "Free first" }), undefined);
+	assert.equal(statusParts({}), undefined);
 });
 
-test("command output distinguishes 'ran' from 'nothing yet'", () => {
-	assert.equal(
-		commandLine({ group: "Free first", served: "workbuddy-ai/step-5-preview" }),
-		"magpie ran: workbuddy-ai/step-5-preview (selected group: Free first)",
-	);
-	assert.equal(commandLine({ group: "Free first" }), "no request yet; selected group: Free first");
+test("before any request there is no status line", () => {
+	assert.equal(statusLine({}), undefined);
+	assert.equal(statusLine({ served: "   " }), undefined);
+});
+
+test("the status line marks the served model with real:", () => {
+	assert.equal(statusLine({ served: "workbuddy-ai/step-5-preview" }), "real: workbuddy-ai/step-5-preview");
+	assert.equal(statusLine({ served: "Kimi K3" }), "real: Kimi K3");
 });

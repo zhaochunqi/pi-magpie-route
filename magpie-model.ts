@@ -2,24 +2,15 @@
  * Pure "which model actually ran" logic for pi-magpie-route.
  *
  * No pi APIs, no I/O, no network: everything here is a deterministic function
- * of (selected model, response headers) so it can be unit-tested with
- * `node --test`. `index.ts` holds the pi glue on top of these helpers.
+ * of the response headers so it can be unit-tested with `node --test`.
+ * `index.ts` holds the pi glue on top of these helpers.
  */
 
 /** Response header magpie sets to the model that actually served a group request. */
 export const MAGPIE_MODEL_HEADER = "x-magpie-model";
 
-/** The selected model as pi reports it. `Model` declares both fields, but a
- *  group entry can carry no display name, so treat them as optional here. */
-export interface SelectedModel {
-	name?: string;
-	id?: string;
-}
-
-/** What the status line and the command know about the current turn. */
+/** What the status line knows about the current turn. */
 export interface CurrentModel {
-	/** Label of the selected model (the group, for a group model). */
-	group: string;
 	/** The member magpie reported, once a response has been seen. */
 	served?: string;
 }
@@ -42,11 +33,6 @@ export function headerValue(
 		return text ? text : undefined;
 	}
 	return undefined;
-}
-
-/** Best available label for the selected model; `model` when pi knows neither. */
-export function groupLabel(model?: SelectedModel): string {
-	return model?.name?.trim() || model?.id?.trim() || "model";
 }
 
 /** Footer status parts, so the pi glue can colour the label and the model
@@ -74,11 +60,4 @@ export function statusParts({ served }: CurrentModel): StatusParts | undefined {
 export function statusLine(current: CurrentModel): string | undefined {
 	const parts = statusParts(current);
 	return parts ? `${parts.label} ${parts.model}` : undefined;
-}
-
-/** The `/magpie-model` output. */
-export function commandLine({ group, served }: CurrentModel): string {
-	return served
-		? `magpie ran: ${served} (selected group: ${group})`
-		: `no request yet; selected group: ${group}`;
 }

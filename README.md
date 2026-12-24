@@ -16,11 +16,7 @@ real: workbuddy-ai/step-5-preview
 
 The selected model is already in pi's footer, so this line adds the answer without repeating the question: no `(group: …)` suffix, and the line is absent until a response has been seen.
 
-`/magpie-model` prints the full picture on demand as a notification:
-
-```
-magpie ran: workbuddy-ai/step-5-preview (selected group: Free first)
-```
+The extension is display-only: no command and no agent tool.
 
 ## Install
 
@@ -47,11 +43,10 @@ pi -e npm:pi-magpie-route
 ## How it works
 
 - `index.ts` — the pi extension glue: `session_start` / `model_select` reset the value, `after_provider_response` reads `X-Magpie-Model` and redraws.
-- `magpie-model.ts` — pure functions: header lookup, group label, status-line and command text (no pi, no I/O, directly unit-testable).
+- `magpie-model.ts` — pure functions: header lookup and status-line text (no pi, no I/O, directly unit-testable).
 - `magpie-model.test.ts` — unit tests.
 
 - Header lookup is **case-insensitive**, because the header name is documented as `X-Magpie-Model` while servers are free to send any casing. Blank values are treated as "no header".
-- `/magpie-model` has no `ctx.ui` dependency for the value itself, so it also answers meaningfully in `print` / `json` modes where there is no UI to notify.
 
 ## Development
 

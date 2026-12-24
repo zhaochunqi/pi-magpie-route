@@ -7,17 +7,15 @@
  * (e.g. "workbuddy-ai/step-5-preview" or "opencode-go/kimi-k3").
  *
  * This extension captures that header and shows the real model name in a pi
- * status line, so you always know what actually ran. It also exposes
- * `/magpie-model` to print the current value on demand.
+ * status line, so you always know what actually ran. It is display-only: no
+ * command and no agent tool.
  *
  * The header parsing and text formatting live in `magpie-model.ts`; this file
- * is only the pi glue (events, status line, command).
+ * is only the pi glue (events, status line).
  */
 
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 import {
-	commandLine,
-	groupLabel,
 	headerValue,
 	MAGPIE_MODEL_HEADER,
 	statusParts,
@@ -26,18 +24,16 @@ import {
 
 const STATUS_KEY = "magpie-route";
 
-export default function magpieCurrentModel(pi: ExtensionAPI): void {
-	let liveCtx: ExtensionContext | undefined;
+export default function magpieRoute(pi: ExtensionAPI): void {
 	let served: string | undefined;
 
-	function current(ctx: ExtensionContext | undefined): CurrentModel {
-		return { group: groupLabel(ctx?.model), served };
+	function current(): CurrentModel {
+		return { served };
 	}
 
 	function render(ctx: ExtensionContext | undefined): void {
 		if (!ctx?.hasUI) return;
-		liveCtx = ctx;
-		const parts = statusParts(current(ctx));
+		const parts = statusParts(current());
 		if (!parts) {
 			ctx.ui.setStatus(STATUS_KEY, undefined);
 			return;
@@ -51,28 +47,18 @@ export default function magpieCurrentModel(pi: ExtensionAPI): void {
 	}
 
 	pi.on("session_start", (_event, ctx) => {
-		liveCtx = ctx;
 		served = undefined;
 		render(ctx);
 	});
 
 	pi.on("model_select", (_event, ctx) => {
-		liveCtx = ctx;
 		served = undefined;
 		render(ctx);
 	});
 
 	pi.on("after_provider_response", (event, ctx) => {
-		liveCtx = ctx;
 		const reported = headerValue(event.headers, MAGPIE_MODEL_HEADER);
 		if (reported) served = reported;
 		render(ctx);
-	});
-
-	pi.registerCommand("magpie-model", {
-		description: "Show the model magpie actually ran for the last request",
-		handler: async (_args, ctx) => {
-			ctx.ui.notify(commandLine(current(ctx ?? liveCtx)), "info");
-		},
 	});
 }

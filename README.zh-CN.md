@@ -16,11 +16,7 @@ real: workbuddy-ai/step-5-preview
 
 选中的模型 pi 的 footer 本来就在显示，这一行只补「实际谁答的」，不再重复「你选了什么」：没有 `(group: …)` 后缀；还没请求过就整行不显示。
 
-`/magpie-model` 命令按需打印完整信息（通知形式）：
-
-```
-magpie ran: workbuddy-ai/step-5-preview (selected group: Free first)
-```
+扩展只负责界面显示：不提供命令，也不提供 agent 工具。
 
 ## 安装
 
@@ -47,11 +43,10 @@ pi -e npm:pi-magpie-route
 ## 实现
 
 - `index.ts` —— pi 扩展胶水：`session_start` / `model_select` 清空旧值，`after_provider_response` 读 `X-Magpie-Model` 并重绘。
-- `magpie-model.ts` —— 纯函数：响应头查找、组名、状态行与命令文本（无 pi、无 I/O，可直接单测）。
+- `magpie-model.ts` —— 纯函数：响应头查找与状态行文本（无 pi、无 I/O，可直接单测）。
 - `magpie-model.test.ts` —— 单测。
 
 - 头查找**忽略大小写**：文档写的是 `X-Magpie-Model`，但服务端可以随便发；空值按「没有这个头」处理。
-- 命令取的值不依赖 `ctx.ui`，所以在没有 UI 的 `print` / `json` 模式下也有意义。
 
 ## 开发
 
