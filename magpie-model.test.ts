@@ -5,6 +5,7 @@ import {
 	groupLabel,
 	headerValue,
 	statusLine,
+	statusParts,
 	MAGPIE_MODEL_HEADER,
 } from "./magpie-model.ts";
 
@@ -59,6 +60,14 @@ test("a plain model is reported without a group suffix", () => {
 		statusLine({ group: "Kimi K3", served: "opencode-go/kimi-k3" }),
 		"real: opencode-go/kimi-k3",
 	);
+});
+
+test("status parts split the label from the served model for colouring", () => {
+	assert.deepEqual(statusParts({ group: "Free first", served: " workbuddy-ai/step-5-preview " }), {
+		label: "real:",
+		model: "workbuddy-ai/step-5-preview",
+	});
+	assert.equal(statusParts({ group: "Free first" }), undefined);
 });
 
 test("command output distinguishes 'ran' from 'nothing yet'", () => {

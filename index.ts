@@ -20,7 +20,7 @@ import {
 	groupLabel,
 	headerValue,
 	MAGPIE_MODEL_HEADER,
-	statusLine,
+	statusParts,
 	type CurrentModel,
 } from "./magpie-model.ts";
 
@@ -37,7 +37,17 @@ export default function magpieCurrentModel(pi: ExtensionAPI): void {
 	function render(ctx: ExtensionContext | undefined): void {
 		if (!ctx?.hasUI) return;
 		liveCtx = ctx;
-		ctx.ui.setStatus(STATUS_KEY, statusLine(current(ctx)));
+		const parts = statusParts(current(ctx));
+		if (!parts) {
+			ctx.ui.setStatus(STATUS_KEY, undefined);
+			return;
+		}
+		// Keep the line quiet next to soul's violet: dim label, green model.
+		const { theme } = ctx.ui;
+		ctx.ui.setStatus(
+			STATUS_KEY,
+			`${theme.fg("dim", parts.label)} ${theme.fg("success", parts.model)}`,
+		);
 	}
 
 	pi.on("session_start", (_event, ctx) => {

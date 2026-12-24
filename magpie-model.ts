@@ -49,6 +49,19 @@ export function groupLabel(model?: SelectedModel): string {
 	return model?.name?.trim() || model?.id?.trim() || "model";
 }
 
+/** Footer status parts, so the pi glue can colour the label and the model
+ *  separately without the pure logic knowing about themes. */
+export interface StatusParts {
+	label: string;
+	model: string;
+}
+
+/** The pieces of the footer status; `undefined` before any response. */
+export function statusParts({ served }: CurrentModel): StatusParts | undefined {
+	const model = served?.trim();
+	return model ? { label: "real:", model } : undefined;
+}
+
 /**
  * The footer status under the footer: the member magpie reported, marked with
  * a short `real:` label so it reads as "this is what actually ran" next to the
@@ -58,9 +71,9 @@ export function groupLabel(model?: SelectedModel): string {
  *
  * `undefined` clears the status line (`ctx.ui.setStatus(key, undefined)`).
  */
-export function statusLine({ served }: CurrentModel): string | undefined {
-	const model = served?.trim();
-	return model ? `real: ${model}` : undefined;
+export function statusLine(current: CurrentModel): string | undefined {
+	const parts = statusParts(current);
+	return parts ? `${parts.label} ${parts.model}` : undefined;
 }
 
 /** The `/magpie-model` output. */
